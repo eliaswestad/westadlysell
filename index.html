@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="no"><head><meta charset="utf-8"><title>Westad og Lysell</title>
+<meta name="claude:search" content="Slektstre på norsk for de to grenene Westad og Lysell. Besøkende blar i generasjonene, søker etter navn og trykker på en person for å se foreldre, partner, barn og historie. Gul himmel med en gran og en bjørk, og et grønt felt for hver gren. Også kalt familietre, stamtavle eller slektstavle.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#f7d650,#0e2a33);--ink:light-dark(#10281c,#f3f5e6);--sun:light-dark(#fff3b8,#f3f0d2);--far:light-dark(#b9c052,#1c4544);--w:light-dark(#17452f,#12382a);--l:light-dark(#cfe39f,#2c4a1d);--lt:light-dark(#10281c,#f1f7dd);--red:#d2322b;--paper:light-dark(#fff,#0c1a14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1{font-size:clamp(36px,5.4vw,52px);line-height:1.05}h2{font-size:clamp(32px,4vw,44px);line-height:1.05}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+header{background:var(--sky);overflow-x:clip}
+header .in{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:24px;align-items:end}
+.txt{position:relative;z-index:1;align-self:center;padding-block:32px;display:grid;gap:18px}
+.txt p{max-width:38ch}
+label{font-weight:700;display:grid;gap:6px}
+input{height:48px;font-size:17px;padding:0 14px;border:2px solid var(--ink);border-radius:6px;background:var(--paper);width:100%;max-width:360px}
+#hit{min-height:1.5em;font-size:15px}
+header svg{display:block;width:100%;height:auto;overflow:visible}
+header svg text{font:700 25px "Familjen Grotesk",sans-serif;fill:#fff;text-anchor:middle}
+.gren{padding-block:clamp(32px,5vw,64px)}
+#westad{background:var(--w);color:#fff}#lysell{background:var(--l);color:var(--lt)}
+.gren p{margin-top:10px;max-width:62ch}
+.tree{overflow-x:auto;padding:28px 4px 12px}
+.tree ul{list-style:none;margin:0;padding:26px 0 0;display:flex;justify-content:center;position:relative}
+.tree>ul{padding-top:0;width:max-content;min-width:100%}
+.tree li{position:relative;padding:26px 10px 0;display:flex;flex-direction:column;align-items:center}
+.tree>ul>li{padding-top:0}
+.tree ul ul::before{content:"";position:absolute;top:0;left:50%;height:26px;border-left:2px solid}
+.tree ul ul>li::before{content:"";position:absolute;top:0;left:0;right:0;border-top:2px solid}
+.tree ul ul>li:first-child::before{left:50%}.tree ul ul>li:last-child::before{right:50%}
+.tree ul ul>li::after{content:"";position:absolute;top:0;left:50%;height:26px;border-left:2px solid}
+.par{display:flex;align-items:center}.par i{width:18px;border-top:2px solid}
+.p{width:156px;min-height:84px;padding:12px;border:0;border-radius:6px;background:#fff;color:#10281c;text-align:left;line-height:1.25;display:grid;gap:4px;align-content:center}
+.p b,.p span{display:block;overflow-wrap:break-word}.p span{font-size:14px}
+.p.tom{background:transparent;color:inherit;border:2px dashed}
+.p:hover{box-shadow:0 0 0 3px var(--red)}.p.nei{opacity:.3}.p.ja{box-shadow:0 0 0 4px var(--red)}
+#bidra .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;padding-block:clamp(36px,5vw,64px)}
+#bidra p{margin-top:14px;max-width:46ch}
+textarea{width:100%;height:270px;padding:14px;font-size:16px;line-height:1.55;border:2px solid var(--ink);border-radius:6px;background:transparent;resize:vertical}
+.k{min-height:48px;padding:0 20px;margin-top:12px;border:0;border-radius:6px;background:var(--red);color:#fff;font-weight:700}
+dialog{width:min(480px,calc(100vw - 32px));border:0;border-radius:10px;padding:26px;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:#0009}dialog h2{font-size:32px;margin-bottom:6px;overflow-wrap:break-word}
+dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px 12px;margin:20px 0}dt{font-weight:700}dd{margin:0}
+dd button{display:block;min-height:44px;padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:4px;text-align:left}
+@media(max-width:700px){
+header .in,#bidra .in{grid-template-columns:minmax(0,1fr)}header .in{gap:0}.txt{padding-bottom:12px}
+.tree{overflow:visible}.tree>ul{width:auto}
+.tree ul{display:block;padding:0}.tree ul ul{margin-left:14px;border-left:2px solid}
+.tree li{display:block;padding:14px 0 0}.tree ul ul>li{padding-left:18px}
+.tree ul ul::before,.tree ul ul>li::after{display:none}
+.tree ul ul>li::before,.tree ul ul>li:first-child::before,.tree ul ul>li:last-child::before{left:0;right:auto;width:18px;top:50px}
+.par{align-items:stretch}.par i{width:10px;align-self:center;flex:none}.p{width:auto;flex:1 1 0;max-width:200px;min-height:72px}
+}
+</style></head><body>
+<header><div class="in"><div class="txt">
+<h1>Slektstreet Westad og Lysell</h1>
+<p>To grener av familien, samlet på ett sted. Trykk på en person for å se slektninger og historie.</p>
+<div><label for="sok">Finn en person<input id="sok" type="search" autocomplete="off" placeholder="Navn eller sted"></label><p id="hit" role="status"></p></div>
+</div>
+<svg viewBox="0 0 720 440" role="img" aria-label="En gran for Westad og en bjørk for Lysell på samme høyde">
+<circle cx="372" cy="104" r="50" fill="var(--sun)"/>
+<path d="M-900 440V372Q-500 366 -240 384Q-40 392 60 334Q140 276 230 312T480 296T720 330Q900 390 1100 340T1700 360V440Z" fill="var(--far)"/>
+<path d="M190 330h22v50h-22z" fill="#5b3a26"/>
+<g fill="#1f6a43"><path d="M201 22Q214 78 256 112Q228 118 201 114Q174 118 146 112Q188 78 201 22Z"/><path d="M201 84Q222 152 284 190Q240 200 201 192Q162 200 118 190Q180 152 201 84Z"/><path d="M201 152Q228 230 308 270Q250 284 201 272Q152 284 94 270Q174 230 201 152Z"/><path d="M201 226Q236 304 330 340Q260 360 201 346Q142 360 72 340Q166 304 201 226Z"/></g>
+<g fill="#0f3f29"><path d="M201 22Q214 78 256 112Q228 118 201 114Z"/><path d="M201 114Q240 136 284 190Q240 200 201 192Z"/><path d="M201 192Q250 214 308 270Q250 284 201 272Z"/><path d="M201 272Q262 290 330 340Q260 360 201 346Z"/></g>
+<g fill="#5f9438"><ellipse cx="548" cy="122" rx="82" ry="78"/><ellipse cx="596" cy="190" rx="74" ry="66"/><ellipse cx="484" cy="194" rx="70" ry="62"/></g>
+<g fill="#8fc152"><ellipse cx="526" cy="106" rx="66" ry="62"/><ellipse cx="466" cy="182" rx="52" ry="46"/><ellipse cx="574" cy="176" rx="54" ry="44"/></g>
+<path d="M526 384Q536 260 538 120L546 120Q550 260 558 384Z" fill="#fbfbf4"/><path d="M546 120Q550 260 558 384H546Q545 250 543 120Z" fill="#cdd3c4"/>
+<path d="M540 230Q568 206 590 176M539 250Q508 222 482 194" stroke="#fbfbf4" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M536 160h7M540 196h8M535 268h11M544 290h9M532 316h10M542 340h12M530 360h10" stroke="#1b2a21" stroke-width="4"/>
+<path d="M-900 441V420Q-400 420 0 400Q200 352 380 372T720 392Q1100 420 1700 420V441Z" fill="var(--w)"/>
+<text x="201" y="418">Westad</text><text x="542" y="418">Lysell</text></svg>
+</div></header>
+<main>
+<section class="gren" id="westad"><div class="in"><h2>Westad</h2><p></p><div class="tree"></div></div></section>
+<section class="gren" id="lysell"><div class="in"><h2>Lysell</h2><p></p><div class="tree"></div></div></section>
+<section id="bidra"><div class="in"><div><h2>Vet du noe om slekten?</h2><p>Kopier skjemaet, fyll ut det du vet og send det til den som delte siden med deg. Ett skjema per person, og det gjør ingenting om noe mangler.</p><p>Alle som har lenken, kan lese det som står her. For nålevende personer holder det med navn.</p></div>
+<div><label for="skjema">Skjema for én person</label><textarea id="skjema" readonly>Gren (Westad eller Lysell):
+Fullt navn:
+Født (år og sted):
+Død (år og sted):
+Foreldre:
+Partner:
+Barn:
+Yrke eller historie:
+Hvor opplysningene kommer fra:</textarea><button class="k" id="kopi">Kopier skjemaet</button></div></div></section>
+</main>
+<dialog id="d" aria-labelledby="dn"><h2 id="dn"></h2><p id="dg"></p><dl id="dl"></dl><button class="k" id="lukk">Lukk</button></dialog>
+<script>{
+// PERSONENE I TREET. Én linje per person:
+// id, gren ("westad"/"lysell"), navn, fodt, dod, sted, foreldre:[id,id], partner:[id], historie, lever:true (skjuler årstall og sted)
+// tom:true er en plassholder. Fjern plassholderne i en gren når ekte personer legges inn.
+const folk=[
+{id:"w1",gren:"westad",navn:"Eldste kjente Westad",partner:["w2"],tom:true},
+{id:"w2",gren:"westad",navn:"Partner",tom:true},
+{id:"w3",gren:"westad",navn:"Barn",foreldre:["w1","w2"],tom:true},
+{id:"w4",gren:"westad",navn:"Barn",foreldre:["w1","w2"],partner:["w5"],tom:true},
+{id:"w5",gren:"westad",navn:"Partner",tom:true},
+{id:"w6",gren:"westad",navn:"Barnebarn",foreldre:["w4","w5"],tom:true},
+{id:"l1",gren:"lysell",navn:"Eldste kjente Lysell",partner:["l2"],tom:true},
+{id:"l2",gren:"lysell",navn:"Partner",tom:true},
+{id:"l3",gren:"lysell",navn:"Barn",foreldre:["l1","l2"],partner:["l5"],tom:true},
+{id:"l5",gren:"lysell",navn:"Partner",tom:true},
+{id:"l4",gren:"lysell",navn:"Barn",foreldre:["l1","l2"],tom:true},
+{id:"l6",gren:"lysell",navn:"Barnebarn",foreldre:["l3","l5"],tom:true}
+];
+const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const by=new Map(folk.map(p=>[p.id,p])),finn=a=>(a||[]).map(i=>by.get(i)).filter(Boolean);
+const partnere=p=>[...new Set([...finn(p.partner),...folk.filter(q=>q.partner?.includes(p.id))])];
+const barn=p=>folk.filter(q=>q.foreldre?.includes(p.id));
+const aar=p=>p.tom?"Ikke fylt ut ennå":p.lever?"Nålevende":p.fodt||p.dod?`${p.fodt||"?"}–${p.dod||""}`:"Årstall mangler";
+const kort=p=>`<button class="p${p.tom?" tom":""}" data-id="${esc(p.id)}"><b>${esc(p.navn)}</b><span>${esc(aar(p))}</span></button>`;
+for(const g of["westad","lysell"]){
+ const sett=new Set(),alle=folk.filter(p=>p.gren===g),ekte=alle.filter(p=>!p.tom).length;
+ const node=p=>{if(sett.has(p.id))return"";sett.add(p.id);const m=partnere(p).filter(q=>!sett.has(q.id));m.forEach(q=>sett.add(q.id));
+  const b=[...new Set([p,...m].flatMap(barn))].map(node).join("");
+  return`<li><div class="par">${[p,...m].map(kort).join("<i></i>")}</div>${b?`<ul>${b}</ul>`:""}</li>`};
+ const rot=alle.filter(p=>!finn(p.foreldre).length&&!partnere(p).some(q=>q.gren===g&&finn(q.foreldre).length));
+ const s=$(g);s.querySelector(".tree").innerHTML=`<ul>${rot.map(node).join("")}</ul>`;
+ s.querySelector("p").textContent=ekte?`${ekte} ${ekte===1?"person":"personer"} registrert.`:"Ingen personer er lagt inn ennå. De stiplede feltene viser hvor navnene kommer.";
+}
+const vis=id=>{const p=by.get(id);if(!p)return;$("dn").textContent=p.navn;$("dg").textContent=(p.gren==="westad"?"Westad":"Lysell")+(p.tom?", plassholder":p.lever?", nålevende":"");
+ const l=a=>a.map(q=>`<button data-id="${esc(q.id)}">${esc(q.navn)}</button>`).join(""),skjul=p.lever&&!p.tom;
+ $("dl").innerHTML=[["Født",skjul?"":esc(p.fodt)||"Ikke fylt ut"],["Død",skjul?"":esc(p.dod)||(p.tom?"Ikke fylt ut":"")],["Sted",skjul?"":esc(p.sted)||"Ikke fylt ut"],["Foreldre",l(finn(p.foreldre))||"Ikke kjent ennå"],["Partner",l(partnere(p))],["Barn",l(barn(p))],["Historie",esc(p.historie)||"Ikke fylt ut"]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join("");
+ if(!$("d").open)$("d").showModal()};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)vis(b.dataset.id);else if(e.target===$("d"))$("d").close()});
+$("lukk").onclick=()=>$("d").close();
+const sok=()=>{const q=$("sok").value.trim().toLowerCase();let n=0;document.querySelectorAll(".p").forEach(b=>{const p=by.get(b.dataset.id),t=q&&[p.navn,p.lever?"":p.sted].join(" ").toLowerCase().includes(q);b.classList.toggle("ja",!!t);b.classList.toggle("nei",!!q&&!t);n+=!!t});$("hit").textContent=q?(n?`${n} treff, markert i treet under.`:"Ingen treff."):""};
+$("sok").oninput=sok;
+$("sok").onkeydown=e=>{if(e.key==="Enter")document.querySelector(".p.ja")?.scrollIntoView({block:"center",inline:"center"})};
+$("kopi").onclick=async()=>{const k=$("kopi");try{await navigator.clipboard.writeText($("skjema").value);k.textContent="Kopiert"}catch{$("skjema").select();k.textContent="Teksten er merket, kopier den nå"}setTimeout(()=>k.textContent="Kopier skjemaet",2500)};
+const h=window.claude?.hot;h?.snapshot?.(()=>({q:$("sok").value}));h?.ready?.(d=>{if(d?.q){$("sok").value=d.q;sok()}});
+}</script></body></html>
